@@ -2,6 +2,16 @@
 <manifest>
   <remote name="hecker-rising" fetch="https://github.com/its-hecker" />
   <remote name="lineage-coral" fetch="https://github.com/LineageOS" />
+  <remote name="crdroid-fix" fetch="https://github.com/crdroidandroid" />
+
+  <!-- keystore2 (Evolution-X fork) links libopenssl, but stock AOSP does not
+       list //system/security/keystore2 in its visibility. Use a copy of the
+       crate with that one-line visibility fix. -->
+  <remove-project name="platform/external/rust/crates/openssl" />
+  <project name="android_external_rust_crates_openssl"
+           path="external/rust/crates/openssl"
+           remote="crdroid-fix"
+           revision="17.0" />
 
   <project name="risingos-coral-dt"
            path="device/google/coral"

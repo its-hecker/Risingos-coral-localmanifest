@@ -50,7 +50,10 @@ riseup coral userdebug
 rise b
 ```
 
-The local manifest also adds Lunaris Dolby and ElmyraService. This is
+The local manifest also adds Lunaris Dolby and ElmyraService, and swaps
+`external/rust/crates/openssl` for a copy whose visibility allows
+`//system/security/keystore2` (fixes the `libkeystore2 ... libopenssl which is
+not visible` Soong error). This is
 currently **a source port, not a validated booting ROM**. Resolve any
 RisingOS-specific build, HAL, SELinux, partition, or runtime issues before
 considering a release.
