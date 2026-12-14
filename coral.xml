@@ -24,7 +24,7 @@
            revision="main" />
 
   <project name="risingos-coral-kernel"
-           path="kernel/google/msm-4.14"
+           path="kernel/google/msm-4.14" sync-s="true"
            remote="hecker-rising"
            revision="main" />
 
